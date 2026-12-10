@@ -28,7 +28,7 @@ use InvalidArgumentException;
 class BestProductReachability
 {
     /**
-     * @param  array<string, float>  $seeds
+     * @param  array<string, float>  $seeds  non-negative starting scores
      * @param  array<string, array<string, float>>  $adjacency
      * @return array<string, float>
      */
@@ -39,6 +39,12 @@ class BestProductReachability
                 if ($weight < 0 || $weight > 1) {
                     throw new InvalidArgumentException(sprintf('Edge %s → %s has weight %s; weights must be in [0, 1].', $u, $v, $weight));
                 }
+            }
+        }
+
+        foreach ($seeds as $node => $score) {
+            if ($score < 0) {
+                throw new InvalidArgumentException(sprintf('Seed %s has score %s; seed scores must be non-negative.', $node, $score));
             }
         }
 

@@ -58,3 +58,7 @@ it('returns only the seeds for a zero hop limit and nothing for no seeds', funct
 it('rejects weights outside the unit interval', function () {
     BestProductReachability::compute(['a' => 1.0], ['a' => ['b' => 1.5]], 1);
 })->throws(InvalidArgumentException::class);
+
+it('rejects negative seed scores', function () {
+    BestProductReachability::compute(['a' => -1.0], ['a' => ['b' => 0.5]], 3);
+})->throws(InvalidArgumentException::class);
